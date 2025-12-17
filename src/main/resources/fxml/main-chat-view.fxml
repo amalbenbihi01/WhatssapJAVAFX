@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="653.0" prefWidth="832.0" styleClass="chat-shell" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.tpchatjavafx.client.controller.MainChatController">
+
+    <padding>
+        <Insets bottom="20" left="24" right="24" top="20" />
+    </padding>
+
+    <!-- Header -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="24" styleClass="chat-top-bar">
+            <VBox spacing="2">
+                <Label styleClass="brand-title" text="amal &amp; chaymae AppChat">
+               <font>
+                  <Font name="System Bold" size="18.0" />
+               </font></Label>
+            </VBox>
+            <Pane prefHeight="46.0" prefWidth="378.0" HBox.hgrow="ALWAYS" />
+            <MenuButton styleClass="top-menu" text="...">
+                <items>
+                    <MenuItem onAction="#onNewPrivate" text="Conversation privée" />
+                    <MenuItem onAction="#onJoinGroup" text="Rejoindre un groupe" />
+                    <MenuItem onAction="#onNewGroup" text="Créer un groupe" />
+                </items>
+            </MenuButton>
+        </HBox>
+    </top>
+
+    <!-- Left sidebar -->
+    <left>
+        <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="434.0" prefWidth="258.0" spacing="16" styleClass="chat-sidebar">
+            <VBox spacing="4">
+                <Label styleClass="sidebar-heading" text="Conversations" />
+                <Label styleClass="sidebar-subheading" text="Choisissez un canal pour discuter." />
+            </VBox>
+            <TextField promptText="Rechercher..." styleClass="sidebar-search" />
+            <TabPane fx:id="tabPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="403.0" prefWidth="258.0" styleClass="sidebar-tabs" tabClosingPolicy="UNAVAILABLE">
+                <tabs>
+                    <Tab fx:id="privateTab">
+                        <graphic>
+                            <HBox alignment="CENTER_LEFT" spacing="4">
+                                <Label text="Private" />
+                                <Button onAction="#onShowUnreadPrivate" styleClass="unread-dot" text="•" />
+                            </HBox>
+                        </graphic>
+                        <content>
+                            <ListView fx:id="privateListView" prefHeight="311.0" prefWidth="260.0" />
+                        </content>
+                    </Tab>
+                    <Tab fx:id="groupTab">
+                        <graphic>
+                            <HBox alignment="CENTER_LEFT" spacing="4">
+                                <Label text="Groups" />
+                                <Button onAction="#onShowUnreadGroups" styleClass="unread-dot" text="•" />
+                            </HBox>
+                        </graphic>
+                        <content>
+                            <ListView fx:id="groupListView" />
+                        </content>
+                    </Tab>
+                </tabs>
+            </TabPane>
+        </VBox>
+    </left>
+
+    <!-- Center: Chat messages -->
+    <center>
+        <VBox alignment="BOTTOM_CENTER" maxHeight="-Infinity" prefHeight="610.0" prefWidth="524.0" spacing="16" styleClass="chat-panel">
+            <HBox alignment="CENTER_LEFT" spacing="12" styleClass="chat-panel-header">
+                <VBox spacing="4">
+                    <Label fx:id="chatTitleLabel" styleClass="chat-title" text="Sélectionnez une conversation" />
+                </VBox>
+                <Pane HBox.hgrow="ALWAYS" />
+                <HBox alignment="CENTER_RIGHT" spacing="6">
+                    <Button fx:id="voiceCallButton" managed="false" onAction="#onStartVoiceCall" styleClass="btn-circle" text="📞" visible="false">
+                        <tooltip>
+                            <Tooltip text="Appel vocal" />
+                        </tooltip>
+                    </Button>
+                    <Button fx:id="videoCallButton" managed="false" onAction="#onStartVideoCall" styleClass="btn-circle" text="📹" visible="false">
+                        <tooltip>
+                            <Tooltip text="Appel vidéo" />
+                        </tooltip>
+                    </Button>
+                </HBox>
+            </HBox>
+            <ListView fx:id="messagesListView" maxHeight="-Infinity" prefHeight="496.0" prefWidth="526.0" styleClass="chat-list" VBox.vgrow="ALWAYS" />
+           <VBox alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="12.0" prefWidth="524.0" spacing="6" styleClass="composer-wrapper">
+               <HBox alignment="CENTER" prefHeight="382.0" prefWidth="638.0" spacing="10" styleClass="composer-input">
+                   <HBox alignment="CENTER_LEFT" spacing="6" styleClass="composer-tools">
+                       <Button fx:id="emojiButton" onAction="#onToggleEmojiPicker" styleClass="btn-icon" text="😊">
+                           <tooltip>
+                               <Tooltip text="Insérer un emoji" />
+                           </tooltip>
+                       </Button>
+                       <Button onAction="#onUploadFile" styleClass="btn-icon" text="📎">
+                           <tooltip>
+                               <Tooltip text="Joindre un fichier" />
+                           </tooltip>
+                       </Button>
+                       <Button fx:id="recordAudioButton" onAction="#onRecordAudio" styleClass="btn-icon" text="🎙">
+                           <tooltip>
+                               <Tooltip text="Enregistrer une note audio" />
+                           </tooltip>
+                       </Button>
+                   </HBox>
+                   <TextField fx:id="messageField" alignment="TOP_LEFT" promptText="Écrire un message..." HBox.hgrow="ALWAYS" />
+                   <Button onAction="#onSend" styleClass="btn-primary" text="Envoyer" />
+               </HBox>
+               <Label styleClass="composer-hint" />
+           </VBox>
+        </VBox>
+    </center>
+
+</BorderPane>
